@@ -54,14 +54,22 @@ document.addEventListener("DOMContentLoaded", () => {
         let modal = document.querySelector("#modal");
         modal.style.display = "flex";
 
-        // Depois de abrirmos o modal, devemos mostrar toda nossa lista de eventos
+        // Depois de abrirmos o modal, devemos mostrar toda nossa lista de eventos    
         containerLinhaDoTempo.innerHTML = "";
         if(linhaDoTempo.length === 0) {
             containerLinhaDoTempo.style.overflow = "auto";
-        }
+        }  
 
-        const linhaDoTempoOrdenada = linhaDoTempo.sort((a, b) =>  a.dataTime - b.dataTime);         
-        
+        let linhaDoTempoOrdenada = linhaDoTempo.sort((a, b) =>  a.dataTime - b.dataTime);
+
+        exibirLinhaDoTempo(linhaDoTempoOrdenada);
+        eventoDeletar(linhaDoTempoOrdenada);
+
+        document.querySelector("#fechar--modal").addEventListener("click", () => modal.style.display = "none");
+    });
+
+    function exibirLinhaDoTempo(linhaDoTempoOrdenada) {  
+        containerLinhaDoTempo.innerHTML = "";
         linhaDoTempoOrdenada.forEach((eventos) => {
             containerLinhaDoTempo.innerHTML += 
             `
@@ -72,11 +80,27 @@ document.addEventListener("DOMContentLoaded", () => {
                         <p><b>Descrição:</b> ${eventos.descricao}</p>
                         <p><b>Data:</b> ${eventos.data}</p>
                     </div>
+                    <button type="button" id="${eventos.id}" class="btn--excluir"><i class="fa-solid fa-trash"></i> Excluir evento</button>
                 </div>
             `;  
-        });   
+        });     
+    }
 
-        document.querySelector("#fechar--modal").addEventListener("click", () => modal.style.display = "none");
-    })
+    function deletarEvento (e, linhaDoTempoOrdenada) {
+        const id = parseInt(e.target.id);
+        const index = linhaDoTempoOrdenada.findIndex(evento => evento.id === id);
+        linhaDoTempoOrdenada.splice(index, 1);
+        console.log("id clicado: ", id) 
+        
+        exibirLinhaDoTempo(linhaDoTempoOrdenada);
+        eventoDeletar(linhaDoTempoOrdenada);
+    }
+
+    function eventoDeletar(linhaDoTempoOrdenada) {
+        let botaoExcluir = document.querySelectorAll(".btn--excluir");
+        for(let i = 0; i < botaoExcluir.length; i++) {
+            botaoExcluir[i].addEventListener("click", (e) => deletarEvento(e, linhaDoTempoOrdenada))
+        }  
+    }
 
 }); // Fim do DOMContentLoaded;

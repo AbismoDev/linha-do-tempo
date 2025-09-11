@@ -104,7 +104,8 @@
 }
 
 .btn:hover,
-.container--fechar--modal button:hover {
+.container--fechar--modal button:hover,
+.btn--excluir:hover {
     transform: scale(0.955);
 }
 
@@ -185,4 +186,21 @@
     flex-direction: column;
     display: flex;
     gap: 5px;
+}
+
+.btn--excluir {
+    background-color: rgb(161, 0, 0);
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    max-width: 200px;
+    transition: .3s;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    display: flex;
+    height: 30px;
+    border: none;
+    width: 100%;
+    gap: 10px;
 }
