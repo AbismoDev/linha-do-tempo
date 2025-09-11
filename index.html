@@ -28,34 +28,36 @@
                             <label for="input--data--evento">Data do Evento:</label>
                             <input type="date" name="input--data--evento" id="input--data--evento">
                         </div>
-                        <button type="submit" class="btn adicionar--eventos">Adicionar</button>
-                        <button type="button" class="btn ver--eventos">Ver Eventos</button>
+                        <div class="container--input">
+                            <label for="input--desc--evento">Descrição:</label>
+                            <textarea name="input--desc--evento" id="input--desc--evento" maxlength="140"></textarea>
+                        </div>
+                        <div class="container--botao">
+                            <button type="submit" class="btn">Adicionar</button>
+                            <button type="button" class="btn">Ver Eventos</button>
+                        </div>
                     </form>
-                    <div id="res" class="container--res"></div>
+                    <div id="res" class="container--res">                        
+                    </div>
                     <div id="modal" class="container--modal">
                         <div class="container--fechar--modal">
                             <button type="button" id="fechar--modal">X</button>
                         </div>
+                        <div class="container--texto">
+                            <h2>Linha do tempo</h2>
+                        </div>
                         <div id="linha--tempo" class="container--linha--tempo">
                             <div class="container--evento">
                                 <div class="bullet--tempo"></div>
-                                <p>Nome: Evento Teste</p>
-                                <p>
-                                    Descrição: Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição.
-                                </p>
-                            </div>
-                            <div class="container--evento">
-                                <div class="bullet--tempo"></div>
-                                <p>Nome: Evento Teste 2</p>
-                                <p>
-                                    Descrição: Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição. 
-                                    Finja que aqui tem uma PUTA descrição.
-                                </p>
+                                <div class="container--evento--texto">
+                                    <p><b>Nome:</b> Evento Teste</p>
+                                    <p>
+                                        <b>Descrição:</b> Finja que aqui tem uma PUTA descrição.
+                                        Finja que aqui tem uma PUTA descrição.
+                                        Finja que aqui tem uma PUTA descrição.
+                                        Finja que aqui tem uma PUTA descrição.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>

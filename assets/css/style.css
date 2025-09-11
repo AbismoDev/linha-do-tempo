@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: "Montserrat", sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    justify-content: center;
+    align-items: center;
+    max-width: 1024px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    width: 100%;
+}
+
+.container--app {
+    flex-direction: column;
+    position: relative;
+    max-width: 800px;
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+.container--texto {
+    flex-direction: column;
+    text-align: center;
+    display: flex;
+    gap: 5px;
+}
+
+.container--texto h1 {
+    color: #162575;
+}
+
+.container--texto p {
+    color: #162575;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.formulario {
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.container--input {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    width: 100%;
+    gap: 3px;
+}
+
+.container--input label {
+    font-weight: 600;
+}
+
+.container--input input {
+    text-align: center;
+    max-width: 200px;
+    font-size: 16px;
+    cursor: pointer;
+    outline: none;
+    height: 35px;
+    width: 100%;
+}
+
+.container--input textarea {
+    max-width: 300px;
+    outline: none;
+    height: 100px;
+    resize: none;
+    padding: 5px;
+    width: 100%;
+}
+
+.container--botao {
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+    width: 100%;
+    gap: 5px;
+}
+
+.btn {
+    background-color: #162575;
+    font-weight: 600;
+    max-width: 200px;
+    font-size: 14px;
+    transition: .3s;
+    cursor: pointer;
+    color: white;
+    border: none;
+    height: 30px;
+    width: 100%;
+}
+
+.btn:hover {
+    transform: scale(0.955);
+}
+
+.container--res {
+    text-align: center;
+}
+
+.erro {
+    color: rgb(146, 13, 13);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.container--modal {
+    background-color: rgb(231, 231, 231);
+    border: 1px solid #162575;
+    left: calc(50% - 350px);
+    flex-direction: column;
+    position: absolute;
+    border-radius: 5px;
+    max-width: 700px;
+    padding: 20px;
+    height: 460px;
+    display: none;
+    width: 100%;
+    gap: 20px;
+}
+
+.container--fechar--modal {
+    justify-content: flex-end;
+    display: flex;
+    width: 100%;
+}
+
+.container--fechar--modal button {
+    background-color: #162575;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+    color: white;
+    height: 35px;
+    border: none;
+    width: 35px;
+}
+
+.container--fechar--modal button:hover {
+    transform: scale(.955);
+}
+
+.container--texto h2 {
+    color: #162575;
+}
+
+.container--linha--tempo {
+    overflow-y: scroll;
+    padding: 0 10px;
+    height: 100%;
+}
+
+.container--evento {
+    border-left: 3px solid #162575;
+    position: relative;       
+    padding: 20px 15px;
+}
+
+.bullet--tempo {
+    background-color: #162575;
+    top: calc(50% - 8px);
+    position: absolute;
+    border-radius: 50%;
+    height: 16px;
+    width: 16px;
+    left: -8px;
+}
+
+.container--evento--texto {
+    flex-direction: column;
+    display: flex;
+    gap: 5px;
+}
