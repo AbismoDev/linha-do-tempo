@@ -103,7 +103,8 @@
     width: 100%;
 }
 
-.btn:hover {
+.btn:hover,
+.container--fechar--modal button:hover {
     transform: scale(0.955);
 }
 
@@ -150,10 +151,6 @@
     width: 35px;
 }
 
-.container--fechar--modal button:hover {
-    transform: scale(.955);
-}
-
 .container--texto h2 {
     color: #162575;
 }
@@ -166,8 +163,12 @@
 
 .container--evento {
     border-left: 3px solid #162575;
+    flex-direction: column;
     position: relative;       
     padding: 20px 15px;
+    align-items: start;
+    display: flex;
+    gap: 5px;
 }
 
 .bullet--tempo {
