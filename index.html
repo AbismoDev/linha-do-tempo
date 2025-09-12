@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <title>Linha do Tempo</title>
+</head>
+<body>
+    <main>
+        <section>
+            <div class="container">
+                <div class="container--app">
+                    <div class="container--texto">
+                        <h1>Linha do Tempo</h1>
+                        <p>
+                            Adicione a seguir um evento a sua linha do tempo.
+                        </p>
+                    </div>
+                    <form id="form" class="formulario">
+                        <div class="container--input">
+                            <label for="input--nome--evento">Nome do Evento:</label>
+                            <input type="text" name="input--nome--evento" id="input--nome--evento">
+                        </div>
+                        <div class="container--input">
+                            <label for="input--data--evento">Data do Evento:</label>
+                            <input type="date" name="input--data--evento" id="input--data--evento">
+                        </div>
+                        <div class="container--input">
+                            <label for="input--desc--evento">Descrição:</label>
+                            <textarea name="input--desc--evento" id="input--desc--evento" maxlength="140"></textarea>
+                        </div>
+                        <div class="container--botao">
+                            <button type="submit" class="btn">Adicionar</button>
+                            <button type="button" id="abrirModal" class="btn">Ver Eventos</button>
+                        </div>
+                    </form>
+                    <div id="res" class="container--res">                        
+                    </div>
+                    <div id="modal" class="container--modal">
+                        <div class="container--fechar--modal">
+                            <button type="button" id="fechar--modal">X</button>
+                        </div>
+                        <div class="container--texto">
+                            <h2>Linha do tempo</h2>
+                        </div>
+                        <div id="linha--tempo" class="container--linha--tempo">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="assets/js/index.js"></script>
+    <script src="https://kit.fontawesome.com/8d1e25daaf.js" crossorigin="anonymous"></script>
+</body>
+</html>
