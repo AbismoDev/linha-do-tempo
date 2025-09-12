@@ -119,6 +119,12 @@
     font-size: 16px;
 }
 
+.sucesso {
+    color: rgb(22, 156, 22);
+    font-weight: 600;
+    font-size: 16px;
+}
+
 .container--modal {
     background-color: rgb(231, 231, 231);
     border: 1px solid #162575;
