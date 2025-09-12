@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let ultimoID = 0;
 
     let containerLinhaDoTempo = document.querySelector("#linha--tempo");
+    let msg = "";
+
+    const res = document.querySelector("#res");
 
     const form = document.querySelector("#form");
     form.addEventListener("submit", (e) => {
@@ -15,55 +18,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if(inputNomeEvento.value === "" || inputDataEvento.value === "" || inputDescEvento.value === "") {
             // erro mensagem
-            // <div class="erro">
-            //     <p>Insira o nome, data do evento e a descrição do evento!</p>
-            // </div>
-            alert("Insira o nome, data do evento e a descrição do evento!")
+            msg = "Insira o nome, data do evento e a descrição do evento!"
+            res.innerHTML = exibirMensagem(msg, "erro");
             return;
         }
 
-        const nomeEvento = inputNomeEvento.value;
-        const valorDataEvento = inputDataEvento.value;
-        const descEvento = inputDescEvento.value;
-
-        const dataEvento = new Date(valorDataEvento + "T00:00:00");
-        const diaEvento = (dataEvento.getDate() < 10) ? `0${dataEvento.getDate()}`: dataEvento.getDate();
-        const mesEvento = ((dataEvento.getMonth() + 1) < 10) ? `0${(dataEvento.getMonth() + 1)}` : (dataEvento.getMonth() + 1);
-        const anoEvento = dataEvento.getFullYear();
-
-        let id = ultimoID + 1;
-        ultimoID = id;
-        
-        linhaDoTempo.push(
-            {
-                id: id,
-                nome: nomeEvento, 
-                data: `${diaEvento}/${mesEvento}/${anoEvento}`, 
-                dataTime: dataEvento.getTime(), 
-                descricao: descEvento
-            }
-        );
-
-        console.log("evento adicionado: ", linhaDoTempo);
+        adicionarEvento(inputNomeEvento, inputDataEvento, inputDescEvento);
 
     });
 
     // Abrir o modal
-    const abrirModal = document.querySelector("#abrirModal");
-    abrirModal.addEventListener('click', () => {
+    document.querySelector("#abrirModal").addEventListener('click', () => {
         let modal = document.querySelector("#modal");
-        modal.style.display = "flex";
-
-        // Depois de abrirmos o modal, devemos mostrar toda nossa lista de eventos    
-        containerLinhaDoTempo.innerHTML = "";
-        if(linhaDoTempo.length === 0) {
-            containerLinhaDoTempo.style.overflow = "auto";
-        }  
-
-        let linhaDoTempoOrdenada = linhaDoTempo.sort((a, b) =>  a.dataTime - b.dataTime);
-
-        exibirLinhaDoTempo(linhaDoTempoOrdenada);
-        eventoDeletar(linhaDoTempoOrdenada);
+        
+        abrirModal(modal);
 
         document.querySelector("#fechar--modal").addEventListener("click", () => modal.style.display = "none");
     });
@@ -101,6 +69,62 @@ document.addEventListener("DOMContentLoaded", () => {
         for(let i = 0; i < botaoExcluir.length; i++) {
             botaoExcluir[i].addEventListener("click", (e) => deletarEvento(e, linhaDoTempoOrdenada))
         }  
+    }
+
+    function adicionarEvento(nome, data, desc) {
+        const nomeEvento = nome.value;
+        const valorDataEvento = data.value;
+        const descEvento = desc.value;
+
+        const dataEvento = new Date(valorDataEvento + "T00:00:00");
+        const diaEvento = (dataEvento.getDate() < 10) ? `0${dataEvento.getDate()}`: dataEvento.getDate();
+        const mesEvento = ((dataEvento.getMonth() + 1) < 10) ? `0${(dataEvento.getMonth() + 1)}` : (dataEvento.getMonth() + 1);
+        const anoEvento = dataEvento.getFullYear();
+
+        linhaDoTempo.push(
+            {
+                id: gerarId(),
+                nome: nomeEvento, 
+                data: `${diaEvento}/${mesEvento}/${anoEvento}`, 
+                dataTime: dataEvento.getTime(), 
+                descricao: descEvento
+            }
+        );
+
+        msg = "Evento adicionado com sucesso";
+        res.innerHTML = exibirMensagem(msg, "sucesso");
+
+    };
+
+    function gerarId() {
+        let id = ultimoID + 1;
+        ultimoID = id;
+
+        return id;
+    }
+
+    function exibirMensagem(msg, tipo) {
+        setTimeout(() => res.innerHTML = "", 5000);
+        return `
+            <div class="${tipo}">
+                <p>${msg}</p>
+            </div>
+        `        
+    }
+
+    function abrirModal(modal) {
+        modal.style.display = "flex";
+
+        // Depois de abrirmos o modal, devemos mostrar toda nossa lista de eventos    
+        containerLinhaDoTempo.innerHTML = "";
+        if(linhaDoTempo.length === 0) {
+            containerLinhaDoTempo.style.overflow = "auto";
+        }  
+
+        let linhaDoTempoOrdenada = linhaDoTempo.sort((a, b) =>  a.dataTime - b.dataTime);
+
+        exibirLinhaDoTempo(linhaDoTempoOrdenada);
+        eventoDeletar(linhaDoTempoOrdenada);
     }
 
 }); // Fim do DOMContentLoaded;
